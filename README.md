@@ -17,5 +17,5 @@ For seeing more of my portfolio, please feel free to visit my personal <a href="
 ## Repository contributions
 <div id="snake"> 
 
-  ![Snake animation](https://github.com/despinozap/despinozap/blob/output/github-contribution-grid-snake.svg)
+  ![Snake animation](https://raw.githubusercontent.com/despinozap/despinozap/output/github-contribution-grid-snake.svg)
 </div>
