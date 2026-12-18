@@ -12,6 +12,8 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+
       # Snake animation (light and dark)
       - uses: Platane/snk@v3
         id: snake-gif
@@ -21,26 +23,22 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      # GitHub metrics (needs METRICS_TOKEN secret)
-      - uses: lowlighter/metrics@v3.34
+      # Profile summary cards (needs METRICS_TOKEN secret, classic PAT with repo + read:user)
+      - uses: vn7n24fzkq/github-profile-summary-cards@v0.13.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: despinozap
-          filename: github-metrics.svg
-          output_action: none
-          config_timezone: America/Santiago
-          base: header, activity, community, repositories, metadata
-          plugin_languages: yes
-          plugin_languages_limit: 8
-          plugin_languages_ignored: dockerfile
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_threshold: B
+          USERNAME: despinozap
+          AUTO_PUSH: false
+          TIME_ZONE: America/Santiago
+          EXCLUDE: Dockerfile
+          ANIMATION: fade
+          NAME: "David Espinoza"
 
-      - name: Move metrics to dist
-        run: sudo mv /metrics_renders/github-metrics.svg dist/
+      - name: Move cards to dist
+        run: |
+          sudo mkdir -p dist/cards
+          sudo cp -r profile-summary-card-output/github profile-summary-card-output/github_dark dist/cards/
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
