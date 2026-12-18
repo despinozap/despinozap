@@ -1,6 +1,4 @@
-# This is a basic workflow to help you get started with Actions
-
-name: Snake Data
+name: Profile assets
 
 on:
   schedule: # execute every 12 hours
@@ -9,19 +7,22 @@ on:
 
 jobs:
   build:
-    name: Jobs to update datas
+    name: Generate profile images
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      # Snake Animation
+      # Snake animation (light and dark)
       - uses: Platane/snk@v3
         id: snake-gif
         with:
           github_user_name: despinozap
-          outputs: dist/github-contribution-grid-snake.svg
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - uses: lowlighter/metrics@latest
+      # GitHub metrics (needs METRICS_TOKEN secret)
+      - uses: lowlighter/metrics@v3.34
         with:
           token: ${{ secrets.METRICS_TOKEN }}
           user: despinozap
@@ -32,6 +33,11 @@ jobs:
           plugin_languages: yes
           plugin_languages_limit: 8
           plugin_languages_ignored: dockerfile
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: B
 
       - name: Move metrics to dist
         run: sudo mv /metrics_renders/github-metrics.svg dist/
