@@ -9,10 +9,8 @@ For seeing more of my portfolio, please feel free to visit my personal <a href="
 ## Overview
 
 <div id="stats">
-  <a href="https://github.com/despinozap">
-    <img height="180em" style="margin: 0em 10em;" src="https://github-readme-stats.vercel.app/api?username=despinozap&show_icons=true&theme=default"/>
-    <img height="180em" style="margin: 0em 10em;" src="https://github-readme-stats.vercel.app/api/top-langs/?username=despinozap&layout=compact&langs_count=7&theme=default"/>
-  </a>
+
+  ![GitHub metrics](https://raw.githubusercontent.com/despinozap/despinozap/output/github-metrics.svg)
 </div>
  
 ## Repository contributions
